@@ -198,9 +198,9 @@ export default function HomePage() {
           <h2>给它留一个<br />舒服的护理时段。</h2>
           <p>告诉我们它的名字和想来的时间，我们会和你确认合适的服务与预约安排。</p>
           <div className="contact-lines" id="contact">
-            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>门店地址：请替换为你的店铺地址</div>
-            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"><path d="M21 16.5v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 1.1 3.8 2 2 0 0 1 3.1 1.6h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7 9.5a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2.1Z"/></svg>联系电话：请替换为门店电话</div>
-            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>营业时间：每日 10:00 – 20:00（示例）</div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>门店地址：上海市长宁区虹桥路2393号</div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"><path d="M21 16.5v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 1.1 3.8 2 2 0 0 1 3.1 1.6h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7 9.5a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2.1Z"/></svg>联系电话：021-6268 6663</div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>营业时间：周一至周日 09:00 – 21:00</div>
           </div>
         </div>
         <form className="booking-form" id="bookingForm" onSubmit={(event) => { event.preventDefault(); const formData = new FormData(event.currentTarget); setFormStatus(`已为 ${formData.get("petName")}（${formData.get("petSize")}）整理好${formData.get("serviceType")}预约意向。请将此表单连接到门店的预约系统后，即可正式接收预约。`); }}>
@@ -229,7 +229,7 @@ export default function HomePage() {
       <div><a className="brand footer-brand" href="#home"><span className="brand-mark" aria-hidden="true">✳</span>尾巴日记</a><p className="footer-copy">把温柔留给毛孩子。</p></div>
       <div className="footer-links"><a href="#services">洗护服务</a><a href="#care">我们的用心</a><a href="#booking">预约到店</a></div>
     </div>
-    <div className="shell copyright">© {new Date().getFullYear()} 尾巴日记宠物洗护 · 页面中的品牌、价格、评价和门店信息均为示例，请按实际情况替换。</div>
+    <div className="shell copyright">© {new Date().getFullYear()} 尾巴日记宠物洗护 · 把温柔留给毛孩子。</div>
   </footer>
 
 
