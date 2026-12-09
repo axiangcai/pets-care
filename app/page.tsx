@@ -169,7 +169,7 @@ export default function HomePage() {
             <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>营业时间：每日 10:00 – 20:00（示例）</div>
           </div>
         </div>
-        <form className="booking-form" id="bookingForm" onSubmit={(event) => { event.preventDefault(); const formData = new FormData(event.currentTarget); setFormStatus(`已为 ${formData.get("petName")} 整理好${formData.get("serviceType")}预约意向。请将此表单连接到门店的预约系统后，即可正式接收预约。`); }}>
+        <form className="booking-form" id="bookingForm" onSubmit={(event) => { event.preventDefault(); const formData = new FormData(event.currentTarget); setFormStatus(`已为 ${formData.get("petName")}（${formData.get("petSize")}）整理好${formData.get("serviceType")}预约意向。请将此表单连接到门店的预约系统后，即可正式接收预约。`); }}>
           <div className="form-heading"><strong>预约洗护</strong><span>填写基本信息，我们会尽快与你确认</span></div>
           <div className="form-row">
             <div className="field"><label htmlFor="ownerName">你的称呼</label><input id="ownerName" name="ownerName" autoComplete="name" placeholder="怎么称呼你" required /></div>
@@ -179,6 +179,7 @@ export default function HomePage() {
             <div className="field"><label htmlFor="petName">毛孩子的名字</label><input id="petName" name="petName" placeholder="例如：豆包" required /></div>
             <div className="field"><label htmlFor="serviceType">想预约的服务</label><select id="serviceType" name="serviceType" defaultValue="" required><option value="" disabled>请选择</option><option>清爽洗护</option><option>洗护 + 造型</option><option>局部护理</option><option>还想先咨询</option></select></div>
           </div>
+          <div className="field"><label htmlFor="petSize">狗狗体型</label><select id="petSize" name="petSize" defaultValue="" required><option value="" disabled>请选择体型</option><option>小型犬</option><option>中型犬</option><option>大型犬</option></select></div>
           <div className="field"><label htmlFor="visitTime">希望到店时间</label><input id="visitTime" name="visitTime" type="datetime-local" required /></div>
           <div className="field"><label htmlFor="notes">想提前告诉我们的事（选填）</label><textarea id="notes" name="notes" placeholder="体型、毛况、性格或需要特别留意的地方"></textarea></div>
           <button className="button form-submit" type="submit">提交预约意向 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
