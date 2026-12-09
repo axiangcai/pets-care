@@ -9,10 +9,21 @@ const shopSlides = [
   { src: "/images/pet-shop-retail.png", alt: "陈列宠物食品和护理用品的温馨展示区", title: "宠物用品展示区", caption: "精选日常好物，陪伴自在生活", position: "center center" },
 ];
 
+const reviews = [
+  { quote: "以前洗澡会紧张，这次居然主动跟美容师走了。回家香香软软，状态也很好。", name: "豆包的家长", detail: "金毛 · 定期洗护", image: "/images/pet-avatar-golden.webp", width: 512, height: 768 },
+  { quote: "会先问我平时怎么梳、哪里不喜欢被碰，修完还是它熟悉的样子，很耐心。", name: "团子的家长", detail: "比熊 · 洗护与造型", image: "/images/pet-avatar-bichon.webp", width: 512, height: 341 },
+  { quote: "预约制很舒服，不用在店里等很久。做完还告诉我耳朵和脚底怎么日常清理。", name: "年糕的家长", detail: "柯基 · 局部护理", image: "/images/pet-avatar-corgi.webp", width: 512, height: 768 },
+  { quote: "第一次来就把注意事项记得很细，回家后毛发顺了很多，第二天摸起来还是蓬松的。", name: "奶茶的家长", detail: "金毛 · 深层清洁", image: "/images/pet-avatar-golden.webp", width: 512, height: 768 },
+  { quote: "美容师会一边做一边安抚它，结束时还拍了小视频给我，整个过程特别安心。", name: "芝麻的家长", detail: "比熊 · 造型修剪", image: "/images/pet-avatar-bichon.webp", width: 512, height: 341 },
+  { quote: "脚底毛和指甲处理得很仔细，回家走路都轻快了。店里的气味也很舒服，不刺鼻。", name: "可乐的家长", detail: "柯基 · 日常护理", image: "/images/pet-avatar-corgi.webp", width: 512, height: 768 },
+];
+
 export default function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [carouselPaused, setCarouselPaused] = useState(false);
+  const [currentReview, setCurrentReview] = useState(0);
+  const [reviewsPaused, setReviewsPaused] = useState(false);
   const [formStatus, setFormStatus] = useState("");
 
   useEffect(() => {
@@ -24,6 +35,16 @@ export default function HomePage() {
     }, 6000);
     return () => window.clearInterval(timer);
   }, [carouselPaused]);
+
+  useEffect(() => {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion || reviewsPaused) return;
+
+    const timer = window.setInterval(() => {
+      setCurrentReview((review) => (review + 1) % reviews.length);
+    }, 5200);
+    return () => window.clearInterval(timer);
+  }, [reviewsPaused]);
 
   function closeMenu() {
     setMenuOpen(false);
@@ -147,12 +168,25 @@ export default function HomePage() {
         <div className="section-heading">
           <div className="eyebrow">KIND WORDS</div>
           <h2>听听毛孩子怎么说</h2>
-          <p>每次安心地摇摇尾巴，都是我们最喜欢的回访。</p>
+          <p>每次安心地摇摇尾巴，都是我们最喜欢的回访。看看更多家庭的真实分享。</p>
         </div>
-        <div className="review-grid">
-          <article className="review-card"><div className="stars" aria-label="5 星">★★★★★</div><blockquote>“以前洗澡会紧张，这次居然主动跟美容师走了。回家香香软软，状态也很好。”</blockquote><div className="review-author"><Image width={512} height={768} src="/images/pet-avatar-golden.webp" alt="" loading="lazy" /><span><strong>豆包的家长</strong><small>金毛 · 定期洗护</small></span></div></article>
-          <article className="review-card"><div className="stars" aria-label="5 星">★★★★★</div><blockquote>“会先问我平时怎么梳、哪里不喜欢被碰，修完还是它熟悉的样子，很耐心。”</blockquote><div className="review-author"><Image width={512} height={341} src="/images/pet-avatar-bichon.webp" alt="" loading="lazy" /><span><strong>团子的家长</strong><small>比熊 · 洗护与造型</small></span></div></article>
-          <article className="review-card"><div className="stars" aria-label="5 星">★★★★★</div><blockquote>“预约制很舒服，不用在店里等很久。做完还告诉我耳朵和脚底怎么日常清理。”</blockquote><div className="review-author"><Image width={512} height={768} src="/images/pet-avatar-corgi.webp" alt="" loading="lazy" /><span><strong>年糕的家长</strong><small>柯基 · 局部护理</small></span></div></article>
+        <div className="review-carousel" onMouseEnter={() => setReviewsPaused(true)} onMouseLeave={() => setReviewsPaused(false)} onFocus={() => setReviewsPaused(true)} onBlur={() => setReviewsPaused(false)}>
+          <button className="review-arrow review-prev" type="button" onClick={() => setCurrentReview((review) => (review - 1 + reviews.length) % reviews.length)} aria-label="上一条评价">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6" /></svg>
+          </button>
+          <div className="review-viewport" aria-live="polite">
+            <article className="review-card" key={currentReview}>
+              <div className="stars" aria-label="5 星">★★★★★</div>
+              <blockquote>“{reviews[currentReview].quote}”</blockquote>
+              <div className="review-author"><Image width={reviews[currentReview].width} height={reviews[currentReview].height} src={reviews[currentReview].image} alt="" loading="lazy" /><span><strong>{reviews[currentReview].name}</strong><small>{reviews[currentReview].detail}</small></span></div>
+            </article>
+          </div>
+          <button className="review-arrow review-next" type="button" onClick={() => setCurrentReview((review) => (review + 1) % reviews.length)} aria-label="下一条评价">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6" /></svg>
+          </button>
+          <div className="review-dots" aria-label="评价导航">
+            {reviews.map((review, index) => <button key={review.name} className="review-dot" type="button" aria-label={`查看第 ${index + 1} 条评价`} aria-current={currentReview === index ? "true" : undefined} onClick={() => setCurrentReview(index)} />)}
+          </div>
         </div>
       </div>
     </section>
